@@ -1,0 +1,32 @@
+name: nova-os-nvidia
+description: NOVA OS - Gaming, Ofimática, Estudio y Trabajo (Edición NVIDIA)
+base-image: ghcr.io/ublue-os/bazzite-nvidia
+image-version: latest
+
+modules:
+  - type: os-release
+    properties:
+      NAME: "NOVA OS"
+      PRETTY_NAME: "NOVA OS (NVIDIA Edition)"
+      ID: "nova"
+      ID_LIKE: "bazzite fedora"
+      DEFAULT_HOSTNAME: "nova"
+
+  - type: default-flatpaks
+    notify: true
+    system:
+      install:
+        # Ofimática, escuela, universidad y trabajo
+        - org.libreoffice.LibreOffice
+        - com.brave.Browser
+        - com.visualstudio.code
+        - org.mozilla.Thunderbird
+        - com.github.tchx84.Flatseal
+
+        # Gaming, comunicación y streaming
+        - com.discordapp.Discord
+        - com.obsproject.Studio
+        - net.davidotek.pupgui2
+        - com.heroicgameslauncher.hgl
+
+  - type: signing
