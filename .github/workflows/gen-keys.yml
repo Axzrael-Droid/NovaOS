@@ -1,0 +1,18 @@
+name: Generate Cosign Keys
+on:
+  workflow_dispatch:
+jobs:
+  keygen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3
+      - name: Generate key pair
+        env:
+          COSIGN_PASSWORD: ""
+        run: |
+          cosign generate-key-pair
+          echo "=== COSIGN.PUB ==="
+          cat cosign.pub
+          echo "=== COSIGN.KEY ==="
+          cat cosign.key
